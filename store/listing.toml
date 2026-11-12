@@ -1,1 +1,22 @@
+name = "Limbo"
+summary = "Downloads, torrents and Debrid in one place, with a built-in browser and a library"
+description = """
+Limbo brings everything you download into one app. Paste a link or a magnet, or open a .torrent file, and it queues, resumes and finishes the transfer for you.
+
+• Direct downloads with a queue, resume and a limit on how many run at once
+• Torrents from magnet links and .torrent files, with optional seeding
+• Real-Debrid, AllDebrid, Premiumize and TorBox
+• Automatic extraction of zip, 7z and rar archives, including multi-part sets
+• A built-in browser with bookmarks and popup blocking
+• A library that collects finished downloads alongside folders you add
+
+You're responsible for having the right to download what you use Limbo for."""
+keywords = ["torrent", "download", "magnet", "debrid", "bittorrent"]
+categories = ["Network", "FileTransfer", "P2P"]
+homepage = "https://limbo.kaleid.al"
+support = "https://github.com/kaleidal/limbo/issues"
+content_rating = "oars-1.1"
 brand_color = "#85cc23"
+icon = "icon.png"
+screenshots = ["screenshots/downloads.png", "screenshots/library.png"]
+listed = true
