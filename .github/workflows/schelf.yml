@@ -16,9 +16,9 @@ permissions:
 
 jobs:
   build:
-    uses: Lantharos/Sabine/.github/workflows/release-app.yml@v0.126
+    uses: Lantharos/Sabine/.github/workflows/release-app.yml@v0.127
     with:
-      sabine_version: v0.126
+      sabine_version: v0.127
       rust_toolchain: "1.99"
       # Building the MSI package accepts the WiX 7 licence: https://docs.firegiant.com/wix/osmf/
       accept_wix_eula: true
