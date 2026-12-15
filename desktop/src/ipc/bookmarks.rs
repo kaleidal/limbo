@@ -83,7 +83,7 @@ fn bookmarks(app: &App) -> Vec<Bookmark> {
 fn replace(
     app: &App,
     change: impl FnOnce(&mut Vec<Bookmark>),
-) -> Result<Vec<Bookmark>, sabine::BridgeError> {
+) -> Result<Vec<Bookmark>, sabine::CommandError> {
     app.store
         .with_mut(|data| {
             change(&mut data.bookmarks);

@@ -3,7 +3,7 @@ use std::sync::Arc;
 use std::time::Duration;
 
 use parking_lot::{Mutex, RwLock};
-use sabine::{BridgeEvent, BridgeEventEmitter, SabineProcessHandle};
+use sabine::{AppEvent, BridgeEventEmitter, SabineProcessHandle};
 use serde::Serialize;
 use tokio::runtime::Handle;
 use tokio::task::JoinHandle;
@@ -67,7 +67,7 @@ impl AppState {
         }
     }
 
-    pub fn send<T: Serialize>(&self, event: &BridgeEvent<T>, payload: &T) {
+    pub fn send<T: Serialize>(&self, event: &AppEvent<T>, payload: &T) {
         if let Some(emitter) = self.emitter.read().as_ref() {
             emitter.send(event, payload);
         }

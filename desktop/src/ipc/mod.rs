@@ -11,7 +11,7 @@ use std::fmt::Display;
 use std::future::Future;
 use std::sync::Arc;
 
-use sabine::{BridgeError, SabineWindow};
+use sabine::{CommandError, SabineWindow};
 use serde::Deserialize;
 use serde::de::DeserializeOwned;
 use specta::Type;
@@ -28,8 +28,8 @@ pub(crate) struct ById {
     pub id: String,
 }
 
-pub(crate) fn fail(error: impl Display) -> BridgeError {
-    BridgeError::new(error.to_string())
+pub(crate) fn fail(error: impl Display) -> CommandError {
+    CommandError::new(error.to_string())
 }
 
 pub(crate) fn command<Req, Res, F>(
@@ -41,7 +41,7 @@ pub(crate) fn command<Req, Res, F>(
 where
     Req: DeserializeOwned + Type,
     Res: serde::Serialize + Type,
-    F: Fn(&App, Req) -> Result<Res, BridgeError> + Send + Sync + 'static,
+    F: Fn(&App, Req) -> Result<Res, CommandError> + Send + Sync + 'static,
 {
     let app = app.clone();
     window.bridge_typed(name, move |request| handler(&app, request))
@@ -57,7 +57,7 @@ where
     Req: DeserializeOwned + Type,
     Res: serde::Serialize + Type + Send + 'static,
     F: Fn(App, Req) -> Fut + Send + Sync + 'static,
-    Fut: Future<Output = Result<Res, BridgeError>> + Send + 'static,
+    Fut: Future<Output = Result<Res, CommandError>> + Send + 'static,
 {
     let app = app.clone();
     window.bridge_typed_async(name, move |request| {

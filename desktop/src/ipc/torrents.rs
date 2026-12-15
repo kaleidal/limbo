@@ -1,6 +1,6 @@
 use std::time::Duration;
 
-use sabine::{BridgeError, SabineWindow};
+use sabine::{CommandError, SabineWindow};
 use serde::Deserialize;
 use specta::Type;
 
@@ -104,7 +104,7 @@ pub fn attach(window: SabineWindow, app: &App) -> SabineWindow {
                 .remove(&app, &request.id, request.delete_files)
                 .await
                 .map_err(fail)?;
-            Ok::<Vec<TorrentInfo>, BridgeError>(app.torrent_engine.list(&app))
+            Ok::<Vec<TorrentInfo>, CommandError>(app.torrent_engine.list(&app))
         },
     );
     let window = task(
@@ -135,7 +135,7 @@ pub fn attach(window: SabineWindow, app: &App) -> SabineWindow {
     )
 }
 
-fn require_vpn(app: &App) -> Result<(), BridgeError> {
+fn require_vpn(app: &App) -> Result<(), CommandError> {
     if app.store.with(|data| data.settings.require_vpn) && !vpn::is_vpn_connected() {
         return Err(fail("VPN_REQUIRED"));
     }

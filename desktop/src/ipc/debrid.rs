@@ -1,4 +1,4 @@
-use sabine::{BridgeError, SabineWindow};
+use sabine::{CommandError, SabineWindow};
 use serde::Deserialize;
 use specta::Type;
 
@@ -82,7 +82,7 @@ pub fn attach(window: SabineWindow, app: &App) -> SabineWindow {
     )
 }
 
-fn start_all(app: &App, links: Vec<String>, group: DownloadGroup) -> Result<u32, BridgeError> {
+fn start_all(app: &App, links: Vec<String>, group: DownloadGroup) -> Result<u32, CommandError> {
     let grouped = links.len() > 1;
     let mut started = 0;
     for link in links {

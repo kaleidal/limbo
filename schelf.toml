@@ -1,10 +1,7 @@
 id = "al.kaleid.limbo"
 kind = "app"
 format = "sabine"
-permissions = "Sabine.toml"
+permissions = "App.toml"
 listing = "store/"
 licence = "MIT"
 repository = "kaleidal/limbo"
-
-[requires]
-sabine = "0.78"

@@ -16,9 +16,9 @@ permissions:
 
 jobs:
   build:
-    uses: Lantharos/Sabine/.github/workflows/release-app.yml@v0.78
+    uses: Lantharos/Sabine/.github/workflows/release-app.yml@v0.126
     with:
-      sabine_version: v0.78
+      sabine_version: v0.126
       rust_toolchain: "1.99"
       # Building the MSI package accepts the WiX 7 licence: https://docs.firegiant.com/wix/osmf/
       accept_wix_eula: true
@@ -34,7 +34,10 @@ jobs:
           pattern: release-*
           path: dist
           merge-multiple: true
+      - id: release
+        run: echo "version=$(sed -n 's/^version = "\(.*\)"$/\1/p' App.toml)" >> "$GITHUB_OUTPUT"
       - uses: Lantharos/Store/publish@v1
         with:
           files: dist/**
+          version: ${{ steps.release.outputs.version }}
           channel: ${{ inputs.channel }}
